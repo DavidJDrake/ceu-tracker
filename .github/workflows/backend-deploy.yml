@@ -1,0 +1,77 @@
+name: Deploy Backend
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-deploy.yml'
+  workflow_dispatch:
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: ceu-tracker-backend
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Set environment based on branch
+        id: set-env
+        run: |
+          if [ "${{ github.ref }}" == "refs/heads/main" ]; then
+            echo "environment=prod" >> $GITHUB_OUTPUT
+          else
+            echo "environment=dev" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Build and push Docker images
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ENVIRONMENT: ${{ steps.set-env.outputs.environment }}
+        run: |
+          cd backend
+
+          # Build and push images for each function
+          for function in auth users certifications ceus; do
+            IMAGE_TAG="${ECR_REGISTRY}/${ECR_REPOSITORY}:${function}-latest"
+
+            docker build \
+              --build-arg FUNCTION_NAME=${function} \
+              -t ${IMAGE_TAG} \
+              -f Dockerfile .
+
+            docker push ${IMAGE_TAG}
+          done
+
+      - name: Update Lambda functions
+        env:
+          ENVIRONMENT: ${{ steps.set-env.outputs.environment }}
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          for function in auth users certifications ceus; do
+            FUNCTION_NAME="ceu-tracker-${function}-${ENVIRONMENT}"
+            IMAGE_URI="${ECR_REGISTRY}/${ECR_REPOSITORY}:${function}-latest"
+
+            aws lambda update-function-code \
+              --function-name ${FUNCTION_NAME} \
+              --image-uri ${IMAGE_URI} \
+              --region ${AWS_REGION}
+          done
