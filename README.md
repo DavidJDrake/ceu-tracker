@@ -48,7 +48,20 @@ Deployments are automated through GitHub Actions:
 - [Backend Documentation](./backend/README.md)
 - [Frontend Documentation](./frontend/README.md)
 - [Infrastructure Documentation](./terraform/README.md)
+- [AWS Setup Guide](./docs/AWS_SETUP.md)
+- [IAM Permissions](./docs/IAM_PERMISSIONS.md)
 
 ## License
 
-TBD
+This project is licensed under a **Custom Dual License**:
+
+- **Free for Personal/Non-Commercial Use** - Use freely for personal projects, education, and non-commercial purposes
+- **Commercial License Required** - Commercial use requires a separate license agreement
+
+See the [LICENSE](./LICENSE) file for full details.
+
+For commercial licensing inquiries, please contact DavidJDrake@users.noreply.github.com or open an issue on GitHub.
+
+## Contributing
+
+Contributions are welcome! Please note that by contributing to this project, you agree that your contributions will be licensed under the same dual license terms.

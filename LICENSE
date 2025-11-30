@@ -1,0 +1,78 @@
+CEU TRACKER DUAL LICENSE
+Copyright (c) 2025 David J Drake
+
+This software is available under two separate licenses:
+
+================================================================================
+1. NON-COMMERCIAL LICENSE
+================================================================================
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, merge, and distribute the Software for PERSONAL, EDUCATIONAL, or
+other NON-COMMERCIAL purposes, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+NON-COMMERCIAL USE is defined as use that does not involve:
+- Generating revenue or monetary compensation
+- Use by or on behalf of a commercial entity or organization
+- Use in a commercial product or service
+- Use to provide services to third parties for compensation
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. COMMERCIAL LICENSE
+================================================================================
+
+COMMERCIAL USE of this software requires a separate commercial license.
+
+COMMERCIAL USE includes, but is not limited to:
+- Use by a for-profit organization or business
+- Use to generate revenue, directly or indirectly
+- Use in a commercial product or service
+- Use to provide services to customers or clients
+- Use by governmental or non-profit organizations in revenue-generating activities
+
+To obtain a commercial license, please contact:
+- Email: DavidJDrake@users.noreply.github.com
+- GitHub: https://github.com/DavidJDrake/ceu-tracker
+
+Commercial licensing terms, including pricing and permitted uses, will be
+negotiated on a case-by-case basis.
+
+================================================================================
+GENERAL TERMS
+================================================================================
+
+1. ATTRIBUTION: You must give appropriate credit to the original author,
+   provide a link to the license, and indicate if changes were made.
+
+2. NO SUBLICENSING: You may not sublicense the Software to others under terms
+   different from this license without explicit written permission.
+
+3. TRADEMARK: This license does not grant permission to use the trade names,
+   trademarks, service marks, or product names of the Licensor, except as
+   required for reasonable and customary use in describing the origin of the
+   Software.
+
+4. TERMINATION: This license automatically terminates if you violate any of
+   its terms. Upon termination, you must destroy all copies of the Software
+   in your possession.
+
+5. GOVERNING LAW: This license shall be governed by and construed in accordance
+   with the laws of the jurisdiction in which the Licensor resides, without
+   regard to its conflict of law provisions.
+
+================================================================================
+
+For questions about this license or to request commercial licensing terms,
+please open an issue at: https://github.com/DavidJDrake/ceu-tracker/issues
