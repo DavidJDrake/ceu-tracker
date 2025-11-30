@@ -10,14 +10,13 @@ terraform {
     }
   }
 
-  # Uncomment after creating S3 bucket and DynamoDB table
-  # backend "s3" {
-  #   bucket         = "ceu-tracker-terraform-state"
-  #   key            = "dev/terraform.tfstate"
-  #   region         = "us-east-2"
-  #   dynamodb_table = "ceu-tracker-terraform-locks"
-  #   encrypt        = true
-  # }
+  backend "s3" {
+    bucket         = "ceu-tracker-terraform-state"
+    key            = "dev/terraform.tfstate"
+    region         = "us-east-2"
+    dynamodb_table = "ceu-tracker-terraform-locks"
+    encrypt        = true
+  }
 }
 
 provider "aws" {

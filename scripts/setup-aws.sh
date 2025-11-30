@@ -3,6 +3,9 @@
 # CEU Tracker - AWS Setup Script
 # This script creates the necessary AWS resources for the project
 
+# Add AWS CLI to PATH
+export PATH=$HOME/bin:$PATH
+
 set -e
 
 # Configuration
